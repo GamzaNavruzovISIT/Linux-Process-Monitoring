@@ -1,0 +1,9 @@
+[Unit]
+Description=Run test-process monitor script
+After=network.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/monitor_test.sh
+# запуск от root (по умолчанию) — требуется чтобы писать в /var/log и /var/lib
+# Если хотите запускать от конкретного пользователя, добавьте User= и убедитесь в правах.
